@@ -1,0 +1,35 @@
+# The eval runtime: Claude Code, the pinned Swamp binary behind a wrapper, what
+# Claude Code's Bash sandbox needs (bubblewrap, socat), and the toolchains the
+# repo tasks test with (Deno, Go, Python).
+FROM registry.fedoraproject.org/fedora:43
+ARG CLAUDE_CODE_VERSION=2.1.353
+ARG SWAMP_VERSION=20261220.234414.0-sha.4332d1f6
+ARG DENO_VERSION=2.9.9
+ARG DENO_SHA256=96d071a7efe3104f3aab665ea4cfd7be8268a9b0e1ecdb4648b0108da91dd909
+ARG GO_VERSION=1.27.5
+ARG GO_SHA256=174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91
+RUN dnf install -y --setopt=install_weak_deps=False \
+      nodejs npm git python3 bubblewrap socat procps-ng which findutils ca-certificates tar gzip curl jq \
+      unzip python3-pip python3-pyyaml \
+ && dnf clean all \
+ && npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+# Deno and Go from their release archives, checked against pinned digests.
+RUN curl -fsSLo /tmp/deno.zip "https://github.com/denoland/deno/releases/download/v${DENO_VERSION}/deno-x86_64-unknown-linux-gnu.zip" \
+ && echo "${DENO_SHA256}  /tmp/deno.zip" | sha256sum -c - \
+ && unzip -q /tmp/deno.zip -d /usr/local/bin && rm /tmp/deno.zip \
+ && curl -fsSLo /tmp/go.tgz "https://go.dev/dl/go${GO_VERSION}.linux-amd64.tar.gz" \
+ && echo "${GO_SHA256}  /tmp/go.tgz" | sha256sum -c - \
+ && tar -C /usr/local -xzf /tmp/go.tgz && rm /tmp/go.tgz \
+ && ln -s /usr/local/go/bin/go /usr/local/go/bin/gofmt /usr/local/bin/
+# Swamp's own installer, which checks the archive's SHA-256, at a pinned release.
+RUN curl -fsSL https://swamp-club.com/install.sh -o /tmp/swamp-install.sh \
+ && sh /tmp/swamp-install.sh -V "${SWAMP_VERSION}" -d /opt/swamp/bin \
+ && rm /tmp/swamp-install.sh
+# The wrapper is the `swamp` every run calls. It gives each run's fresh HOME the
+# sign-in mounted at /run/swamp-auth. No credential is in the image.
+COPY swamp-wrapper.sh /usr/local/bin/swamp
+RUN useradd --uid 1000 --create-home eval && install -d -o eval -g eval /k
+COPY entry.sh /usr/local/bin/entry.sh
+USER eval
+WORKDIR /out
+ENTRYPOINT ["/usr/local/bin/entry.sh"]

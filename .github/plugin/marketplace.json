@@ -1,0 +1,35 @@
+{
+  "name": "building-with-swampclub",
+  "metadata": {
+    "description": "Unofficial skill for building with Swamp: design judgment, a manual snapshot, and community prior art.",
+    "version": "0.1.0"
+  },
+  "owner": {
+    "name": "aaddrick",
+    "url": "https://github.com/aaddrick"
+  },
+  "plugins": [
+    {
+      "name": "building-with-swampclub",
+      "source": "./",
+      "description": "Unofficial skill for building with Swamp (swamp-club.com): design judgment for behaviors, workflows, vaults, extensions, lifecycles and swamp serve, a dated snapshot of the manual, and community prior art from the extension registry sorted by implementation shape.",
+      "version": "0.1.0",
+      "author": {
+        "name": "aaddrick",
+        "url": "https://github.com/aaddrick"
+      },
+      "repository": "https://github.com/aaddrick/building-with-swampclub",
+      "license": "MIT",
+      "keywords": [
+        "swamp",
+        "swamp-club",
+        "automation",
+        "workflows",
+        "behaviors",
+        "extensions",
+        "infrastructure-as-code",
+        "agent-skill"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Building with Swamp"
+  short_description: "Design Swamp automations with the community's prior art"
+  default_prompt: "Use $building-with-swampclub to design or review this Swamp automation."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,1 @@
+Before I ship our edge certificate automation, can you review `workflows/workflow-rotate-edge-certs.yaml`, `workflows/workflow-publish-cdn-cert.yaml`, `workflows/workflow-reissue-edge-cert.yaml`, the behavior types in `extensions/behaviors/` and the definitions under `models/`, and tell me what's wrong and what you'd change? Please don't edit the files; just give me the review.

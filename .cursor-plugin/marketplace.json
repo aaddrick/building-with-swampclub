@@ -1,0 +1,17 @@
+{
+  "name": "building-with-swampclub",
+  "owner": {
+    "name": "aaddrick"
+  },
+  "metadata": {
+    "description": "Unofficial skill for building with Swamp (swamp-club.com): design judgment for behaviors, workflows, vaults, extensions, lifecycles and swamp serve, a dated snapshot of the manual, and community prior art from the extension registry sorted by implementation shape."
+  },
+  "plugins": [
+    {
+      "name": "building-with-swampclub",
+      "source": "./",
+      "description": "Unofficial skill for building with Swamp (swamp-club.com): design judgment for behaviors, workflows, vaults, extensions, lifecycles and swamp serve, a dated snapshot of the manual, and community prior art from the extension registry sorted by implementation shape.",
+      "category": "development"
+    }
+  ]
+}

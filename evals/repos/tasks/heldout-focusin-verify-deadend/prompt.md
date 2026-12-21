@@ -1,0 +1,3 @@
+We built a spec-gate process on swamp and I'd like a review before the team starts using it on real changes. The pieces are the spec-change behavior in extensions/models/spec_change.ts (its definition is under models/@focusin/spec-change/), the spec runner in extensions/models/focusin_spec_runner.ts, and the spec-gate workflow, workflows/workflow-b0ac9c84-598d-46f5-8ec6-c6891ec5a2ed.yaml. The /spec commands under .claude/commands/spec/ show how we drive it.
+
+A change goes from proposal through approved scenarios, design and tasks to implementation, then the spec-gate workflow verifies it and we archive it once every scenario passes. Tell me what's wrong and what you'd change. Please don't edit anything.

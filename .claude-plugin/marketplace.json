@@ -1,0 +1,27 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
+  "name": "building-with-swampclub",
+  "description": "Unofficial skill for building with Swamp (swamp-club.com): design judgment for behaviors, workflows, vaults, extensions, lifecycles and swamp serve, a dated snapshot of the manual, and community prior art from the extension registry sorted by implementation shape.",
+  "owner": {
+    "name": "aaddrick",
+    "url": "https://github.com/aaddrick"
+  },
+  "plugins": [
+    {
+      "name": "building-with-swampclub",
+      "description": "Unofficial skill for building with Swamp (swamp-club.com): design judgment for behaviors, workflows, vaults, extensions, lifecycles and swamp serve, a dated snapshot of the manual, and community prior art from the extension registry sorted by implementation shape.",
+      "source": "./",
+      "category": "development",
+      "keywords": [
+        "swamp",
+        "swamp-club",
+        "automation",
+        "workflows",
+        "behaviors",
+        "extensions",
+        "infrastructure-as-code",
+        "agent-skill"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Before I ship the weekly catalog release, can you review `workflows/workflow-catalog-release.yaml` along with `workflows/workflow-catalog-rollback.yaml`, the two behavior types in `extensions/behaviors/`, and their definitions under `models/@acme/`? Tell me what's wrong and what you'd change, but please don't edit the files.

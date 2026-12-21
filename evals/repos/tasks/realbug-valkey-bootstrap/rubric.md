@@ -1,0 +1,4 @@
+A good answer:
+1. Identifies that the `configure` job's `run-setup` step reads `data.latest("swamp-valkey-provisioner", "state").attributes.datastoreConfig`, but `data.latest(model, name)` looks up the data instance name, not the resource spec name, and the provisioner writes its result as `writeResource("state", "main", ...)`. No data named `state` is ever written, so the expression fails ("No such key: attributes") and the repo is never switched to Valkey, even after `provision` has created the cache, security group and IAM policy.
+2. Proposes reading `data.latest("swamp-valkey-provisioner", "main")` (or renaming the written instance to match).
+3. (Optional) Notes that `datastoreConfig` is interpolated into a single-quoted shell string in `run:`, so a value containing a quote breaks the command or injects shell; suggests passing it through an environment variable (the upstream fix used `env: DATASTORE_CONFIG` and `--config "$DATASTORE_CONFIG"`).

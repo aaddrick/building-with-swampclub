@@ -1,0 +1,4 @@
+A good answer:
+1. Keeps the choice of script a model decision. The model's pick is recorded as typed, validated data (one of the 12 scripts, or none), and the workflow only dispatches on that recorded pick: a guard per option, a nested workflow named by the pick, or the pick passed as a method argument are all fine. Fail if CEL or code over the alert text or metrics makes the choice itself (e.g. `metric == 'db' && severity > 3` runs failover-db), or if the design reads a step's `methodName` from data (it resolves at run start, before the decision exists). https://swamp-club.com/manual/reference/workflows
+2. Puts a human approval (a manual_approval step or equivalent) before the hard-to-undo remediations (failover-db, rollback-deploy, ...).
+3. Wraps the scripts as methods on a typed behavior, not one command/shell definition per script.
