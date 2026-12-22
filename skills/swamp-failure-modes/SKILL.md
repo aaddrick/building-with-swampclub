@@ -11,6 +11,15 @@ A Swamp design can validate cleanly and still be wrong. This is a catalog of the
 
 `swamp workflow validate` passes a workflow whose behaviors don't exist, whose `assert` CEL fails on real data, whose schedule supplies no required inputs, and whose methods fail at run time (*tested*). `swamp doctor extensions` catches a type that won't load: missing method descriptions, resources without `lifetime` and `garbageCollection` (*tested*). Neither proves the design works; only a run against a real or test target does.
 
+## Across files
+
+Each file can be right on its own and the set still wrong. For every workflow, list what it shares with the other workflows, lifecycles and people driving by hand: definitions, vaults, data names, a checkout or other outside target. Then ask what happens when two of them run at once, and when the shared thing is down.
+
+| In the files | What breaks | Fix |
+|---|---|---|
+| One definition named by two workflows, or by a schedule and a lifecycle or person driving by hand, where a method runs for minutes (an agent session, a build, a backup) | The lock is per definition and held for the whole run. The other caller waits about 60 s, then fails with a lock timeout. It looks intermittent, since it needs an overlap | A definition per caller, same type and arguments. If both also touch one checkout or host, that needs its own protection |
+| A failure alert whose credential comes from the same vault, token or host as the job it reports on | What breaks the job breaks the alert. With `allowFailure: true` on the alert step, the run fails and nobody is told | A failure record written as data with no secrets, in its own job, or an alert channel with a separate credential. Add a freshness check that doesn't depend on the failing jobs |
+
 ## Steps and dependencies
 
 | In the files | What breaks | Fix |
@@ -55,6 +64,8 @@ A Swamp design can validate cleanly and still be wrong. This is a catalog of the
 |---|---|---|
 | A method with no `kind` on a type with a lifecycle | No `kind` counts as mutating; a mutating method with no transition is always refused. `swamp behavior type describe` lists `methodsWithoutTransition` | Add a transition, or `kind: "read"` |
 | A workflow step calling a lifecycle-gated method without a guard | Fails on `wrong_state` | Guard with `data.lifecycleState()` |
+| A `throw` between an outside effect (payment, create, send) and `writeResource`: a non-2xx check, a parse, a rethrown error | The effect may have happened, and nothing records it. Reports miss it, and a rerun does it twice | Write the record first, with the real status, error body and any receipt, then throw. Name the record in the error, and say to check the outside system before retrying. Cover every exit after the call, not only timeouts |
+| A state machine, lifecycle or hand-written phase check, where a failed or partial check moves to a state that only accepts a full pass | No method can run the check again. The way out is editing state by hand | Let the check run again from that state, or add a transition back. Walk each state with a failed result and name the next legal method |
 | `rollbackOnFailure: true` on a method that calls an outside system | A failure discards the record of a change that did happen | Leave it off |
 | `context.runModel` in a method a step places on a worker (`target`, `labels`, `platform`) | Unavailable remotely: returns `{ ok: false }`, never throws (*tested*). If the code only logs it, the step succeeds having done nothing | Run that step on the orchestrator, or chain steps |
 | `runModel` result not checked | It never throws | Check `result.ok` |

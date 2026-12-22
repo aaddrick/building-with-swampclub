@@ -93,11 +93,13 @@ records the rubric's hash and the judge model.
 | review-heldout-2 | Review edge TLS rotation with 6 planted flaws | agent without the skills |
 | review-clean-sync | Review a workflow whose checked constructs are correct; counts false findings | skill author |
 | realbug-* (6) | Review real Swamp repos at the commit before an upstream bugfix | from the upstream fix |
-| heldout-* (4) | The same, mined after the skills' last change | from the upstream fix |
+| heldout-* (4) | The same, mined later; held out up to commit `c5d8f87` | from the upstream fix |
 
 The `realbug-*` and `heldout-*` tasks were mined by an agent that did not read
 the skills. The skills were then extended with failure modes the `realbug-*`
-tasks exposed, so only `heldout-*` is held out from the skills. Each task's
+tasks exposed, and after the 2026-12-22 batch (`c5d8f87`) with the ones
+`heldout-*` exposed. No bug task is held out from the current skills: a gain on
+these shows that the entries work, not that they generalize. Each task's
 `SOURCES.md` holds the upstream commit, the trimmed fix and why the bug is
 visible from the files alone. `STRIP` in `task.env` removes repo files that
 discuss the bug or forbid AI work.
