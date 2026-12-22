@@ -543,7 +543,7 @@ On the snapshot date that query matched 233 repos. 100 of them have no registry 
 
 ## Does it help?
 
-The harness that measures it is in [evals/](evals/README.md): real repos at the commit before an upstream fix, design and review tasks judged against a rubric, and a trigger suite, each run with the official Swamp skills alone and with this plugin added. Results are not published yet.
+The harness that measures it is in [evals/](evals/README.md): real repos at the commit before an upstream fix, design and review tasks judged against a rubric, and a trigger suite, each run with the official Swamp skills alone and with this plugin added. The [eval report](evals/REPORT.md) has the results: a large gain on design and review tasks the skills cover, and no clear gain yet on held-out bugs.
 
 ## How this relates to the official Swamp skills
 

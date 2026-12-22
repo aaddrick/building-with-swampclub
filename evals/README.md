@@ -2,7 +2,7 @@
 
 Do these skills change what an agent does with Swamp, on top of the official
 skills that `swamp repo init` installs? This folder holds the harness that
-measures it. Results are not published yet.
+measures it. Results are in [REPORT.md](REPORT.md).
 
 There are two suites:
 
