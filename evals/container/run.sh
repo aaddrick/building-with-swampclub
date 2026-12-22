@@ -10,14 +10,14 @@
 #                     (default ~/.config/swamp-evals)
 #   EVAL_REF          commit to install the plugin from (default HEAD)
 #   EVAL_LABEL        suffix for the results directory
-#   EVAL_CLAUDE_TOKEN_FILE  a `claude setup-token` token (default ~/.config/typesafe-eval-token)
+#   EVAL_CLAUDE_TOKEN_FILE  a `claude setup-token` token (default ~/.config/claude-eval-token)
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 image=building-with-swampclub-evals
 
 [ -n "${EVAL_SKIP_BUILD:-}" ] || podman build -q -t "$image" -f evals/container/Containerfile evals/container >/dev/null
 
-token_file=${EVAL_CLAUDE_TOKEN_FILE:-~/.config/typesafe-eval-token}
+token_file=${EVAL_CLAUDE_TOKEN_FILE:-~/.config/claude-eval-token}
 CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN:-$(cat "$token_file")}
 export CLAUDE_CODE_OAUTH_TOKEN
 auth=${EVAL_SWAMP_AUTH:-$HOME/.config/swamp-evals}

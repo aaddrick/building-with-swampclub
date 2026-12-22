@@ -116,7 +116,7 @@ plugin's skills.
 ## Reproduce
 
 On a host with podman, a `claude setup-token` token in
-`~/.config/typesafe-eval-token` and a Swamp sign-in in `~/.config/swamp-evals`:
+`~/.config/claude-eval-token` and a Swamp sign-in in `~/.config/swamp-evals`:
 
 ```bash
 # Repos suite: official skills only, then with the plugin at a commit, in one batch
