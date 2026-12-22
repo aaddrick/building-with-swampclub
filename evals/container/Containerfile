@@ -5,20 +5,29 @@ FROM registry.fedoraproject.org/fedora:43
 ARG CLAUDE_CODE_VERSION=2.1.353
 ARG SWAMP_VERSION=20261220.234414.0-sha.4332d1f6
 ARG DENO_VERSION=2.9.9
-ARG DENO_SHA256=96d071a7efe3104f3aab665ea4cfd7be8268a9b0e1ecdb4648b0108da91dd909
+ARG DENO_SHA256_X86_64=96d071a7efe3104f3aab665ea4cfd7be8268a9b0e1ecdb4648b0108da91dd909
+ARG DENO_SHA256_AARCH64=038787cef2029b4c8260abfea17bbfd7b7af2d62e023d4d629d0006848c36df1
 ARG GO_VERSION=1.27.5
-ARG GO_SHA256=174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91
+ARG GO_SHA256_X86_64=174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91
+ARG GO_SHA256_AARCH64=6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb
 RUN dnf install -y --setopt=install_weak_deps=False \
       nodejs npm git python3 bubblewrap socat procps-ng which findutils ca-certificates tar gzip curl jq \
       unzip python3-pip python3-pyyaml \
  && dnf clean all \
  && npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
-# Deno and Go from their release archives, checked against pinned digests.
-RUN curl -fsSLo /tmp/deno.zip "https://github.com/denoland/deno/releases/download/v${DENO_VERSION}/deno-x86_64-unknown-linux-gnu.zip" \
- && echo "${DENO_SHA256}  /tmp/deno.zip" | sha256sum -c - \
+# Deno and Go from their release archives for the build's architecture (x86_64 or
+# aarch64, e.g. a podman machine on Apple silicon), checked against pinned digests.
+RUN arch=$(uname -m) \
+ && case "$arch" in \
+      x86_64) goarch=amd64 deno_sha=$DENO_SHA256_X86_64 go_sha=$GO_SHA256_X86_64 ;; \
+      aarch64) goarch=arm64 deno_sha=$DENO_SHA256_AARCH64 go_sha=$GO_SHA256_AARCH64 ;; \
+      *) echo "unsupported architecture: $arch" >&2; exit 1 ;; \
+    esac \
+ && curl -fsSLo /tmp/deno.zip "https://github.com/denoland/deno/releases/download/v${DENO_VERSION}/deno-${arch}-unknown-linux-gnu.zip" \
+ && echo "${deno_sha}  /tmp/deno.zip" | sha256sum -c - \
  && unzip -q /tmp/deno.zip -d /usr/local/bin && rm /tmp/deno.zip \
- && curl -fsSLo /tmp/go.tgz "https://go.dev/dl/go${GO_VERSION}.linux-amd64.tar.gz" \
- && echo "${GO_SHA256}  /tmp/go.tgz" | sha256sum -c - \
+ && curl -fsSLo /tmp/go.tgz "https://go.dev/dl/go${GO_VERSION}.linux-${goarch}.tar.gz" \
+ && echo "${go_sha}  /tmp/go.tgz" | sha256sum -c - \
  && tar -C /usr/local -xzf /tmp/go.tgz && rm /tmp/go.tgz \
  && ln -s /usr/local/go/bin/go /usr/local/go/bin/gofmt /usr/local/bin/
 # Swamp's own installer, which checks the archive's SHA-256, at a pinned release.

@@ -54,8 +54,11 @@ mkdir -p evals/results "evals/results/$name"
 export EVAL_OUT_NAME=$name
 
 status=0
+userns=keep-id
+# macOS users start at uid 501; the image's eval user is 1000.
+[ "$(uname -s)" = Darwin ] && userns=keep-id:uid=1000,gid=1000
 # unmask=/proc/* lets Claude Code's bubblewrap sandbox mount /proc for each Bash call.
-podman run --rm --userns=keep-id --security-opt label=disable --security-opt 'unmask=/proc/*' \
+podman run --rm --userns="$userns" --security-opt label=disable --security-opt 'unmask=/proc/*' \
   -v "$PWD:/src:ro" \
   -v "$PWD/evals/results:/out/evals/results" \
   -v "$auth:/run/swamp-auth:ro" \

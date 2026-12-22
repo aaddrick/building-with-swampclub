@@ -106,4 +106,6 @@ else
 fi
 python3 "$here/summarize.py" "$res" "$task" "$i" "${EVAL_PLUGIN:-this}" "$mode" "$pass" "$dur"
 log "verify exit $pass ($mode, ${dur}s)"
+# Go makes its module cache read-only, which would stop the rm.
+chmod -R u+w "$r" 2>/dev/null
 cp -a "$r" "$res/kept" 2>/dev/null; rm -rf "$r"
